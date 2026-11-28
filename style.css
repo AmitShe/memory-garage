@@ -31,9 +31,23 @@
   display: none!important;
 }
 
+html {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
 body {
+  position: fixed;
+  inset: 0;
   margin: 0;
-  min-height: 100svh;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   background: radial-gradient(ellipse at 50% 0,#254d75 0,transparent 57%),#112a4d;
   padding: max(13px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
 }
@@ -55,10 +69,14 @@ button {
 
 .app {
   width: min(100%,510px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   margin: auto;
 }
 
 .top {
+  flex-shrink: 0;
   position: sticky;
   z-index: 5;
   top: env(safe-area-inset-top, 0px);
@@ -113,6 +131,7 @@ button {
 }
 
 .banner {
+  flex-shrink: 0;
   overflow: hidden;
   border-radius: 23px;
   background: #e0f2ff;
@@ -141,6 +160,9 @@ button {
 }
 
 .workbench {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   margin-top: 14px;
   padding: 14px clamp(9px,3.2vw,18px) 14px;
   background: #122846;
@@ -150,6 +172,7 @@ button {
 }
 
 .level-row {
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -171,6 +194,7 @@ button {
 }
 
 progress {
+  flex-shrink: 0;
   display: block;
   width: 100%;
   height: 7px;
@@ -198,6 +222,7 @@ progress::-moz-progress-bar {
 }
 
 .status {
+  flex-shrink: 0;
   min-height: 1.25em;
   margin: 0 0 10px;
   text-align: center;
@@ -209,6 +234,8 @@ progress::-moz-progress-bar {
 .board {
   display: grid;
   grid-template-columns: repeat(var(--columns,2),minmax(0,1fr));
+  grid-auto-rows: minmax(0,1fr);
+  min-height: 0;
   gap: 8px;
   margin-inline: auto;
   width: 100%;
@@ -227,7 +254,8 @@ progress::-moz-progress-bar {
   display: block;
   width: 100%;
   min-width: 0;
-  min-height: 52px;
+  min-height: 0;
+  height: 100%;
   aspect-ratio: 1.12;
   border: 1px solid #5f93cb;
   border-radius: clamp(9px,3.4vw,17px);
@@ -347,6 +375,7 @@ progress::-moz-progress-bar {
 }
 
 .paging {
+  flex-shrink: 0;
   display: grid;
   grid-template-columns: 47px 1fr 47px;
   align-items: center;
@@ -521,6 +550,30 @@ progress::-moz-progress-bar {
   }
   .banner h1 {
     padding-top: 10px;
+  }
+}
+
+@media (max-height:600px) {
+  .banner img {
+    display: none;
+  }
+}
+
+@media (max-height:500px) {
+  .banner {
+    display: none;
+  }
+  .workbench {
+    margin-top: 0;
+  }
+}
+
+@media (orientation:landscape) and (max-height:500px) {
+  .board {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+  }
+  .board[data-columns="4"] {
+    grid-template-columns: repeat(8,minmax(0,1fr));
   }
 }
 
